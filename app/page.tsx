@@ -62,6 +62,8 @@ export default function Home() {
   const [markdownText, setMarkdownText] = useState(DEFAULT_MARKDOWN)
   // 預覽區顯示的內容（debounce 後更新）
   const [previewText, setPreviewText] = useState(DEFAULT_MARKDOWN)
+  // 編輯區是否折疊
+  const [editorCollapsed, setEditorCollapsed] = useState(false)
   // debounce 計時器的參考
   const debounceTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   // 隱藏的 file input 參考
@@ -140,6 +142,19 @@ export default function Home() {
           Markdown 即時預覽工具
         </h1>
         <div className="flex items-center gap-3">
+          {/* 折疊編輯區按鈕 */}
+          <button
+            onClick={() => setEditorCollapsed(prev => !prev)}
+            className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-lg transition-colors cursor-pointer"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              {editorCollapsed
+                ? <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                : <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 19l-7-7 7-7m8 14l-7-7 7-7" />
+              }
+            </svg>
+            {editorCollapsed ? '展開編輯區' : '收起編輯區'}
+          </button>
           {/* 開啟檔案按鈕 */}
           <button
             onClick={handleOpenFile}
@@ -163,8 +178,8 @@ export default function Home() {
 
       {/* 主體：左右分割（小螢幕改為上下排列） */}
       <main className="flex flex-1 flex-col md:flex-row overflow-hidden">
-        {/* 左側：編輯區 */}
-        <section className="flex flex-col flex-1 md:w-1/2 border-b md:border-b-0 md:border-r border-gray-200 dark:border-gray-700 min-h-0">
+        {/* 左側：編輯區（可折疊） */}
+        <section className={`flex flex-col border-b md:border-b-0 md:border-r border-gray-200 dark:border-gray-700 min-h-0 transition-all duration-300 ${editorCollapsed ? 'hidden' : 'flex-1 md:w-1/2'}`}>
           <div className="px-4 py-2 bg-gray-100 dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
             <span className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
               Markdown 編輯區
@@ -179,8 +194,8 @@ export default function Home() {
           />
         </section>
 
-        {/* 右側：預覽區 */}
-        <section className="flex flex-col flex-1 md:w-1/2 min-h-0">
+        {/* 右側：預覽區（折疊編輯區時佔滿全寬） */}
+        <section className={`flex flex-col min-h-0 ${editorCollapsed ? 'flex-1 w-full' : 'flex-1 md:w-1/2'}`}>
           <div className="px-4 py-2 bg-gray-100 dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
             <span className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
               即時預覽
