@@ -63,7 +63,7 @@ export default function Home() {
   // 預覽區顯示的內容（debounce 後更新）
   const [previewText, setPreviewText] = useState(DEFAULT_MARKDOWN)
   // 編輯區是否折疊
-  const [editorCollapsed, setEditorCollapsed] = useState(false)
+  const [editorCollapsed, setEditorCollapsed] = useState(true)
   // debounce 計時器的參考
   const debounceTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   // 隱藏的 file input 參考
