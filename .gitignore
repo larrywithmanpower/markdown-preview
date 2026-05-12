@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# QA reports（ultrareview 產出，不入版控）
+qa-reports/
